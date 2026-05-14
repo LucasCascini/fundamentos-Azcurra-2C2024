@@ -1,0 +1,29 @@
+ALGORITMOS DE ORDENAMIENTO Y BUSQUEDA
+
+CONCEPTOS PRELIMINARES
+	* ordenar un arreglo es colocar sus componentes de una manera especial basándonos en un criterio
+	* criterio de ordenamiento o comparacion: es la regla para comparar las claves, clasificarlas y establecer un orden
+	* clave: Es el campo de un arreglo por la cual este se ordena
+
+MÉTODOS DE ORDENAMIENTO (suponiendo q hablamos de ordenar un vector numerico en orden ascendente)
+
+	* Algoritmo de Burbujeo: compara los elementos de a pares, el primero con el segundo, despues el segundo con el tercero y así sucesivamente hasta llegar al final. En cada iteración lleva el elemento más grande restante al final
+
+	* Selección: para el elemento de una posición, lo compara con todos los demás, para ver si corresponde que se quede en esa posición.
+
+	
+	* Inserción Simple: para cada elemento realiza desplazamientos desde su posición hacia atrás, si se cumplen las condiciones, de que no esté a principio de línea, y que sea correspondiente el desplazo, es decir, que sea menor al que está a punto de superar
+
+MÉTODOS DE BÚSQUEDA: la finalidad es buscar un valor en un vector, y devolver su posición.
+
+	* Búsqueda secuencial o lineal: La estructura es un while que se cierre cuando se encuentre el valor, y se calmbie una variable booleana
+
+	* Búsqueda binaria o dicotómica: Se utiliza cuando el vector está ordenado, que busca si el numero es mayor, o menor que el del medio, después el mismo proceso, y así sucesivamente. Lo va r
+
+	
+
+
+
+
+
+

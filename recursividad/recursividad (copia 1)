@@ -1,0 +1,9 @@
+La memoria estática es la que administra el sistema cuando ejecuta el programa
+
+La memoria dinámica es la memoria que se va usando en tiempo de ejecución
+
+La pila (stack) es una estructura dinámica de datos LIFO (Last In, First Out), donde se guarda la informacion sobre las funciones 
+Cada vez que se invoca a una función, se agrega la llamada a la pila, y cuando se termina de ejecutar esa función, termina 
+
+
+El Montículo (heap) se administra manualmente

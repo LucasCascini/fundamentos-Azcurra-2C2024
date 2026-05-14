@@ -1,0 +1,52 @@
+MEMORIA DINÁMICA
+
+BUENAS PRÁCTICAS
+- se puede inicializar un puntero en null y despues declararlo posteriormente,
+pero no está mal ni tendría consecuencias negativas declararlo directamente
+- Usar sizeof() para determinar el tamaño de una estructura
+- Cuando se utiliza malloc(), validar que el puntero devuelto no sea NULL
+- Cuando la memoria que se asigna dinámicamente ya no es necesaria, utilizar
+free para devolverla inmediatamente al sistema.
+
+ERRORES DE PROGRAMACIÓN
+- Asignarle NULL a un puntero después de que la operación fue exitosa
+- Liberar con free() memoria que no haya sido asignada dinámicamente
+- Intentar liberar memoria que ya ha sido liberada (doble free)
+
+Funciones: hay que incluir <stdlib.h>
+
+malloc() : solicita una porción de memoria disponible, sin inicializar. 
+	-> Reserva la memoria solicitada y retorna un puntero a dicha memoria, o bien
+	NULL si la solicitud falla
+	-> No se realiza ninguna inicialización de la misma
+	void *malloc(size_t size);
+
+realloc() : reasigna una porción de memoria que fue asignado previamente por una 
+malloc o calloc, por otra de otro tamaño
+	-> ptr: puntero al bloque previamente asignado. Si es NULL, se asigna
+	un nuevo bloque y devuelve un puntero al mismo
+	-> size: nuevo tamaño del bloque de memoria, en bytes
+	void *realloc(void *ptr, size_t size)
+
+free() : libera una porción de memoria previamente solicitada
+	-> ptr es el puntero al bloque de memotia que se quiere liberar, no realiza
+	acción alguna si se le pasa un puntero NULL
+	-> no retorna ningun valor
+	-> en el caso de que ptr ya haya sido liberado, un comportamiento indefinido
+	puede llevarse a cabo
+	void free(void *ptr)
+
+calloc() :solicita una porcion de memoria disponible, inicializando la misma a cero
+	-> nmembs: cantidad de elementos para los cuales se quiere reservar
+	-> size: tamaño de los miembros
+	void calloc(size_t nmemb, size_t size)
+------------------
+PÉRDIDA DE MEMORIA
+
+1) Cuando la memoria asignada dinámicamente no se liberan llamando a free, se
+producen pérdidas de memoria
+2) Cuando se pierde el seguimiento de los punteros que hacen referencia a la
+memoria asignada, puede suceder que la memoria no se libere.
+3) Cuando el programa finaliza abruptamente y la memoria asignada no se libera o si
+alguna parte del código impide la llamada a free, pueden ocurrir pérdidas de
+memoria.

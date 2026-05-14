@@ -1,0 +1,130 @@
+ARCHIVOS
+DEFINICIÓN: Un archivo es una colección de información (datos relacionados entre sí), almacenados como una unidad en un dispositivo.
+
+TAMAÑO: (son dinámicos)
+- No es fijo
+- Limitado por el medio de almacenamiento
+
+TIPOS:
+- Binarios
+- De Texto:
+	*Delimitados por coma --> CSV
+	*Sin delimitadores --> TXT
+	*Con otro tipo de delimitadores, tabulaciones, o longitud fija
+
+CLASIFICACIÓN:
+Por modalidad de acceso:
+
+- Secuenciales: 
+	Tratamiento elemento a elemento, hasta encontrar nuestro fin de archivo.
+	Se debe comenzar por el primero de los elementos
+	Sólo pueden agregarse elementos al final del archivo
+	Los elementos existentes, NO pueden modificarse
+	
+- Directo o aleatorio: Se puede acceder directamente a un elemento determinado a partir de su posición
+	Acceso directo a un elemento a través de su posición
+	Se pueden agregar elementos al final del archivo
+	Los elementos existentes, pueden ser modificados
+----------------------------------------------------------------------
+Declaracion de puntero a una estructura FILE
+FILE *nombre
+
+APERTURA
+*fopen (ruta_nombre, modo_apertura)
+		r: sólo lectura (exige que ya exista)
+		r+: lectura y escritura (exige que ya exista)
+		w: sobreescritura, se puede usar para crearlo también
+		a: agrega datos
+		b: indica archivo binario
+ejemplo: archivo = fopen("c:\datos\productos.dat", "r+")
+
+CÓMO LEER
+fread (puntero, tamaño, cantidad, dir_archivo)
+fread también retorna el numero de registros leídos
+
+puntero: direccion a partir de la cual se debe dejar la información leída del archivo
+tamaño: cantidad de bytes a leer
+cantidad: cantidad de elementos a leer
+dir_archivo: direccion de la estructura FILE
+
+ejemplo: fread( &registrp, sizeof(registro), 1, archivo)
+
+CÓMO ESCRIBIR
+fwrite( puntero, tamaño, cantidad, dir_archivo)
+fwrite también retorna el numero de registros grabados
+
+ejemplo: fwrite( &registro, sizeof(registro), 1, archivo)
+
+CONTROL DE FIN DE ARCHIVO
+int feof( FILE fichero) 
+	0 (o true) (fin de archivo)
+	otro valor
+ejemplos: While ( !feof( archivo ) )
+
+CIERRE DEL ARCHIVO
+Luego de realizar los procesos que se deseen efectuar sobre el archivo, el mismo debe ser cerrado.
+Se sugiere, evitar realizar varias aperturas y cierres de un mismo archivo, es preferible abrirlo y dejarlo abierto a disposición de aquellos módulos que necesiten utilizarlo, salvo que el mismo sea utilizado sólo para una determinada operación
+Es conveniente que en el mismo módulo en el que se efectúa la apertura, se efectúe el cierre
+
+PARA CARGAR DATOS
+int fclose(FILE *fichero)
+ejemplo: fclose ( archivo )
+
+void cargar_datos(FILE *arProductos){
+	t_regProducto rProducto
+
+	while ( rProducto.codigo != 0 ){
+		pido todos los datos al registro
+
+		fwrite(&rProducto, sizeof(rProducto), 1, arProducto
+	}
+siendo arProducto el archivo, y rProducto el registro
+
+PARA MOSTRAR LO Q ALMACENA UN ARCHIVO SECUENCIALMENTE
+typedef struct blabla
+
+void mostrar_datos(FILE *arProductos){
+	t_regProducto rProducto;
+	fread(&rProducto, sizeof(rProducto)
+	printf("\nCodigo \nDescripcion \n\n\nCantidad")
+	
+	while ( !feof(arProducto)){
+		printf("\n%i  \n%s \n%i", rProducto.codigo, rProducto.descripcion, rProducto.cantidad)
+
+en el main lo abro con r porque solo voy a leer
+EN EL MAIN ( para escribir )
+	FILE *arProductos;
+	arProductos =  fopen("productos.dat", wb")
+	if ( arProductos == NULL )
+		printf("\nNo se pudo abrir el archivo");
+	else
+		cargar_datos(arProductos);
+		fclose(arProductos);
+-----------------------------------------------------
+ARCHIVOS DE TEXTO 
+Contenido: 
+	- Está formado sólo por caracteres
+	- Cada byte se corresponde con un caracter
+
+Tipos:
+	- .csv, .txt, y con otro tipo de delimitadores, tabulaciones o longitud fija
+----------------------
+PASOS PARA TRABAJAR:
+
+1. Se declara la variable de tipo FILE *archivo
+2. Se abre el archivo con fopen(), pero sin usar b en el modo de apertura
+
+¿Cómo leer?
+	- fgetc( puntero al archivo ): lee caracter a caracter
+	- fgets( cadena destino, cantidad de bytes, puntero al archivo )
+	- fscanf( puntero al archivo, mask , cadena destino ): va a leer por palabras, es decir lee hasta que encuenta un whitespace
+
+¿Cómo escribir?
+	- fputc(caracter, puntero al archivo ): escribe caracter a caracter
+	- fputs( cadena, puntero al archivo ): permite cargar una cadena al archivo. Devuelve 0 si fue actualizado
+	- fprintf( puntero al archivo, mask, cadena ): escribe en el archivo la cadena indicada. Devuelve cuántos caracteres se agregaron.
+
+getchar() : es una funcion que detiene la ejecución del programa y espera a que el usuario teclee un caracter
+
+cierre
+	fclose ( archivo )

@@ -1,0 +1,52 @@
+¿QUÉ SON?
+Es un tipo particular de vector, que contiene elementos de tipo char, siendo el último, el carácter NULO '\0'
+
+¿COMO DECLARAR?
+Método 1:
+	- indicar la longitud
+	- con valor inicial, entre comillas dobles
+		char cadena1[15]= "Hola Mundo 1";
+Método 2: 
+	- no indicar la longitud (se define por la longitud inicial como máximo)
+	- con valor inicial, entre comillas dobles
+		char cadena2[] = "Hola Mundo2";
+Método 3:
+	- indicando la longitud
+	- sin valor inicial
+		char cadena3[20];
+	Se recorre hasta sizeof(cadena), ya que este reconoce la longitud
+Método 4:
+	- basicamente hardcodear la cadena
+	char cadena[] = { 'h', 'o', 'l', 'a', ' ', 'm', 'u', 'n', 'd', 'o', '\0'};
+
+MASK DE STRING: %s
+MASK DE CADA CARACTER: %c
+
+Para modificar:
+cadena[pos] = "X"
+
+PARA LEER: es mejor fgets que scanf
+
+fgets(domicilio, 20, stdin)
+	siendo domicilio la variable donde se ingresará, 20 siendo la longitud de los caracteres que se le pasarán, y stdin el origen. INSERTA UN NEWLINE AL FINAL, justo antes del \0.
+fflush(stdin)
+	NO OLVIDAR fflush() despues de leer.
+
+FUNCIONES DE CADENAS: están en la libreria string.h
+
+strlen(cadena): informa cuántos caracteres hay en la cadena.
+strcpy(cadena, "reemplazo"): permite asignar un nuevo valor a una cadena.
+strcat(cadena1, cadena2) permite concatenar cadena2 en el final de cadena1, si el espacio reservado es suficiente.
+strcmp(cadena1, cadena2): permite comparar 2 cadenas. Ser "mayor" significa estar antes alfabéticamente.
+	- Si son iguales, retorna 0
+	- Si es mayor, retorna true
+	- Si es menor, retorna false
+strstr(cadena2, cadena1): busca cadena1 en cadena2, es alto bardo con punteros
+
+
+
+
+
+
+
+

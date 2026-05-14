@@ -1,0 +1,38 @@
+REGISTROS: es una especie de diccionario
+
+Almacena campos, y cada campo almacena datos del tipo que se le pide, almacena diferentes tipos de datos, y diferentes conceptos.
+
+En C, los registros se llaman structs y se declaran de la siguiente manera:
+struct info_alumno
+{
+	char nombre[MAX];
+	int padron[MAX];
+	int notas[MAX];
+	float promedio[MAX];
+	char mail[MAX];
+}
+
+Para acceder a un elemento del struct, se puede acceder mediante info_alumno.nombre
+Se define un typedef de esta manera:
+
+typedef struct
+{
+	...
+	...
+	....
+} alumno;
+
+y se declara variables de tipo struct, llamandolo así:
+
+alumno Alumno1
+alumno Alumno2
+alumno Alumno3.....
+
+
+
+
+
+
+
+
+
